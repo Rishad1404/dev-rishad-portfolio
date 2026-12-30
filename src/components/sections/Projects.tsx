@@ -2,20 +2,62 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { Reveal } from "@/components/motion/Reveal";
+import { Heading } from "@/components/motion/Heading";
 import { projects, type Project } from "@/data/projects";
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+const soft = { stiffness: 140, damping: 20, mass: 0.5 };
+
+function ProjectCard({
+  project,
+  index,
+  deck,
+}: {
+  project: Project;
+  index: number;
+  deck: MotionValue<number>;
+}) {
   const ref = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"]);
   const secondY = useTransform(scrollYProgress, [0, 1], ["35%", "-25%"]);
 
+  // Cards further down the deck recede as new ones land on top.
+  const last = projects.length - 1;
+  const scale = useTransform(deck, [index / projects.length, 1], [1, 1 - (last - index) * 0.035]);
+
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-5, 5]), soft);
+  const rotateX = useSpring(useTransform(py, [0, 1], [4, -4]), soft);
+  const discX = useSpring(
+    useTransform(px, (v) => `${v * 100}%`),
+    soft,
+  );
+  const discY = useSpring(
+    useTransform(py, (v) => `${v * 100}%`),
+    soft,
+  );
+
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "touch") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - box.left) / box.width);
+    py.set((e.clientY - box.top) / box.height);
+  };
+  const onPointerLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
   return (
-    <li ref={ref} className="stack-card" style={{ "--i": index } as React.CSSProperties}>
+    <motion.li
+      ref={ref}
+      className="stack-card"
+      style={{ "--i": index, "--s": scale } as React.ComponentProps<typeof motion.li>["style"]}
+    >
       <article
         className="grid overflow-hidden rounded-[2rem] text-white lg:min-h-[38rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:rounded-[2.5rem]"
         style={{ backgroundColor: project.tone }}
@@ -69,9 +111,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        <div className="relative min-h-64 overflow-hidden sm:min-h-96 lg:min-h-0">
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+          className="relative block min-h-64 overflow-hidden [perspective:1200px] sm:min-h-96 lg:min-h-0"
+        >
           <motion.div
-            style={{ y: imageY }}
+            style={{ y: imageY, rotateX, rotateY }}
             className="absolute top-[8%] left-7 aspect-[16/10] w-[115%] overflow-hidden rounded-xl sm:left-10 lg:top-[12%] lg:left-0 lg:w-[118%] lg:rounded-2xl"
           >
             <Image
@@ -96,17 +147,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               />
             </motion.div>
           )}
-        </div>
+          <motion.span
+            style={{ left: discX, top: discY }}
+            className="disc-cursor pointer-events-none absolute -mt-14 -ml-14 grid size-28 place-items-center rounded-full bg-[#e5233b] font-semibold text-white"
+          >
+            Visit site
+          </motion.span>
+        </a>
       </article>
-    </li>
+    </motion.li>
   );
 }
 
 export function Projects() {
+  const deckRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: deckRef, offset: ["start start", "end end"] });
+
   return (
     <section id="projects" className="shell pt-28 pb-24 lg:pt-40 lg:pb-32">
-      <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
-        <h2 className="display text-[clamp(2.75rem,7.5vw,7rem)]">Things I&apos;ve shipped</h2>
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
+        <Heading className="text-[clamp(2.75rem,7.5vw,7rem)]">Things I’ve shipped</Heading>
         <a
           href="https://github.com/Rishad1404?tab=repositories"
           target="_blank"
@@ -115,10 +175,10 @@ export function Projects() {
         >
           Everything on GitHub <ArrowUpRight className="size-4" aria-hidden />
         </a>
-      </Reveal>
-      <ol className="space-y-6 lg:space-y-10">
+      </div>
+      <ol ref={deckRef} className="space-y-6 lg:space-y-10">
         {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
+          <ProjectCard key={project.id} project={project} index={i} deck={scrollYProgress} />
         ))}
       </ol>
     </section>

@@ -11,7 +11,8 @@ export function StretchName() {
 
   useEffect(() => {
     const heading = ref.current;
-    if (!heading || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!heading || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches)
+      return;
 
     const letters = Array.from(heading.querySelectorAll<HTMLElement>("[data-letter]"));
     const current = letters.map(() => REST);
@@ -38,7 +39,7 @@ export function StretchName() {
       boxes.forEach((box, i) => {
         const distance = Math.hypot(
           e.clientX - (box.left + box.width / 2),
-          e.clientY - (box.top + box.height / 2)
+          e.clientY - (box.top + box.height / 2),
         );
         const near = Math.max(0, 1 - distance / (box.height * 1.3));
         target[i] = near > 0 ? near : 0;

@@ -8,7 +8,15 @@ import { contactInfo } from "@/data/socials";
 const STATEMENT =
   "I like the whole job: working out what people need, designing an interface they understand at a glance, and building the secure, scalable back end that keeps it honest.";
 
-function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
+function Word({
+  children,
+  progress,
+  range,
+}: {
+  children: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) {
   const opacity = useTransform(progress, range, [0.22, 1]);
   return <motion.span style={{ opacity }}>{children} </motion.span>;
 }
@@ -40,7 +48,14 @@ export function About() {
 
   const facts = [
     { label: "Based in", value: contactInfo.location },
-    { label: "My time now", value: <><LocalTime /> (GMT+6)</> },
+    {
+      label: "My time now",
+      value: (
+        <>
+          <LocalTime /> (GMT+6)
+        </>
+      ),
+    },
     { label: "Studying", value: "B.Sc. in CSE at BAUST" },
     { label: "Building for", value: "2+ years" },
   ];

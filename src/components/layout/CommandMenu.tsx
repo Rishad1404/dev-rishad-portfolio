@@ -91,11 +91,11 @@ function CommandList({ close }: { close: () => void }) {
         run: () => openTab(social.url),
       })),
     ],
-    [isDark, toggle]
+    [isDark, toggle],
   );
 
   const results = commands.filter((c) =>
-    `${c.label} ${c.hint}`.toLowerCase().includes(query.trim().toLowerCase())
+    `${c.label} ${c.hint}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
 
   const runCommand = (command?: Command) => {
@@ -148,7 +148,7 @@ function CommandList({ close }: { close: () => void }) {
             onClick={() => runCommand(command)}
             className={cn(
               "flex h-12 cursor-pointer items-center gap-3 rounded-2xl px-4",
-              i === selected && "bg-muted"
+              i === selected && "bg-muted",
             )}
           >
             <command.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />

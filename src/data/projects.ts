@@ -124,6 +124,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Rishad1404/assignment-11-client",
     serverUrl: "https://github.com/Rishad1404/assignment-11-server",
     image: "/projects/study-mate.webp",
-    tone: "#4d4a17",
+    tone: "#2c4250",
   },
 ];

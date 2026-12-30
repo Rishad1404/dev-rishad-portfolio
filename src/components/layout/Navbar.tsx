@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
 import { CommandMenu } from "@/components/layout/CommandMenu";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { Signature } from "@/components/motion/Signature";
 import { navLinks } from "@/data/nav";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const sun = useTransform(scrollYProgress, [0, 1], ["1.5%", "98.5%"]);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [take, setTake] = useState(0);
   const [active, setActive] = useState("");
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
@@ -24,7 +27,7 @@ export function Navbar() {
           if (entry.isIntersecting) setActive(`#${entry.target.id}`);
         }
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -50,12 +53,23 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300",
-          (scrolled || menuOpen) && "border-border bg-background"
+          (scrolled || menuOpen) && "border-border bg-background",
         )}
       >
-        <div className="shell flex h-18 items-center justify-between gap-4">
-          <a href="#home" onClick={() => setMenuOpen(false)} className="text-lg font-bold tracking-tight">
-            Rishad Islam
+        <div className="shell flex h-18 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <a
+            href="#home"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Rishad Islam, back to top"
+            onPointerEnter={() => setTake((n) => n + 1)}
+            className="py-2 lg:justify-self-start"
+          >
+            <Signature
+              key={take}
+              duration={take ? 0.9 : 1.3}
+              delay={take ? 0 : 0.2}
+              className="h-9 w-auto lg:h-11"
+            />
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -78,7 +92,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 lg:justify-self-end">
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
@@ -99,6 +113,19 @@ export function Navbar() {
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
+        </div>
+        {/* The sun crosses the header's horizon as the page is read. */}
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 transition-opacity duration-300",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <motion.span
+            style={{ left: sun }}
+            className="absolute -bottom-[5px] block size-2.5 -translate-x-1/2 rounded-full bg-disc"
+          />
         </div>
       </header>
 

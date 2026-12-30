@@ -14,7 +14,7 @@ export const education: Education[] = [
     degree: "B.Sc. Engineering in CSE",
     institution:
       "Bangladesh Army University of Science and Technology (BAUST)",
-    period: "2021 - Present",
+    period: "2023 - 2026",
     result: "Ongoing",
     description:
       "Studying Computer Science & Engineering with focus on software development, algorithms, and system design.",

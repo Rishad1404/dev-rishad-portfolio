@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ArrowUpRight, Check, Copy, LoaderCircle, Send } from "lucide-react";
+import { Heading } from "@/components/motion/Heading";
 import { Reveal } from "@/components/motion/Reveal";
 import { contactInfo, socials } from "@/data/socials";
 
@@ -16,7 +17,9 @@ const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 function openInMailApp(form: HTMLFormElement) {
   const data = new FormData(form);
   const subject = encodeURIComponent(`Portfolio message from ${data.get("from_name")}`);
-  const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("from_name")}\n${data.get("from_email")}`);
+  const body = encodeURIComponent(
+    `${data.get("message")}\n\n${data.get("from_name")}\n${data.get("from_email")}`,
+  );
   window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
 }
 
@@ -130,15 +133,13 @@ function CopyEmail() {
 export function Contact() {
   return (
     <section id="contact" className="shell pt-24 pb-28 lg:pt-32 lg:pb-40">
-      <Reveal>
-        <h2 className="display text-[clamp(2.75rem,9.5vw,9rem)]">Let&apos;s build yours</h2>
-      </Reveal>
+      <Heading className="text-[clamp(2.75rem,9.5vw,9rem)]">Let’s build yours</Heading>
 
       <div className="mt-12 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <Reveal>
           <p className="max-w-[38ch] text-xl leading-relaxed text-pretty">
-            Have a product in mind, or a team that needs another pair of hands? Send the details and
-            I&apos;ll get back to you as soon as I can.
+            Have a product in mind, or a team that needs another pair of hands? Send the details and I&apos;ll
+            get back to you as soon as I can.
           </p>
           <div className="mt-8 flex items-center gap-3">
             <a

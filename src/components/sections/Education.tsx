@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { Heading } from "@/components/motion/Heading";
 import { Reveal } from "@/components/motion/Reveal";
 import { education } from "@/data/education";
 
@@ -23,14 +24,18 @@ export function Education() {
 
   return (
     <section id="education" className="shell py-24 lg:py-32">
-      <Reveal>
-        <h2 className="display text-[clamp(2.75rem,7.5vw,7rem)]">Still climbing</h2>
-      </Reveal>
+      <Heading className="text-[clamp(2.75rem,7.5vw,7rem)]">Still climbing</Heading>
 
       <div ref={ref} className="mt-10 lg:mt-14">
         <svg viewBox="0 -10 1200 260" className="w-full overflow-visible" aria-hidden>
           <path d={PATH} fill="none" stroke="var(--border)" strokeWidth="2" />
-          <motion.path d={PATH} fill="none" stroke="var(--primary)" strokeWidth="3" style={{ pathLength: x }} />
+          <motion.path
+            d={PATH}
+            fill="none"
+            stroke="var(--primary)"
+            strokeWidth="3"
+            style={{ pathLength: x }}
+          />
           <motion.circle cx={cx} cy={cy} r="30" fill="var(--disc)" />
         </svg>
 
@@ -40,9 +45,13 @@ export function Education() {
               <Reveal delay={i * 0.12}>
                 <p className="flex items-baseline justify-between gap-4 border-t-2 border-foreground pt-4 font-semibold">
                   <span className="tabular-nums">{item.period}</span>
-                  <span className={item.status === "ongoing" ? "text-primary" : undefined}>{item.result}</span>
+                  <span className={item.status === "ongoing" ? "text-primary" : undefined}>
+                    {item.result}
+                  </span>
                 </p>
-                <h3 className="mt-5 text-2xl leading-tight font-bold tracking-tight text-balance">{item.degree}</h3>
+                <h3 className="mt-5 text-2xl leading-tight font-bold tracking-tight text-balance">
+                  {item.degree}
+                </h3>
                 <p className="mt-2 text-muted-foreground">{item.institution}</p>
               </Reveal>
             </li>

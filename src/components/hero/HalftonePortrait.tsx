@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
+import { INTRO_DONE, isIntroPlaying } from "@/components/hero/intro-state";
 
 const SRC = "/portrait.webp";
 const ASPECT = 500 / 425;
@@ -93,7 +94,7 @@ function sampleDots(image: HTMLImageElement, width: number) {
         Math.pow(1 - light, 1.5),
         Math.pow(light, 0.85),
         Math.random(),
-        Math.random()
+        Math.random(),
       );
     }
   }
@@ -162,7 +163,7 @@ export function HalftonePortrait() {
 
     const draw = (now: number) => {
       frame = 0;
-      if (disposed || !count) return;
+      if (disposed || !count || isIntroPlaying()) return;
       if (!introStart) introStart = now;
       const intro = reduced ? 1 : Math.min(1, (now - introStart) / INTRO_MS);
       const follow = reduced ? 1 : 0.16;
@@ -234,6 +235,7 @@ export function HalftonePortrait() {
       lensTarget = 0;
       schedule();
     };
+    window.addEventListener(INTRO_DONE, schedule);
     const stage = root.closest<HTMLElement>("[data-portrait-stage]") ?? root;
     stage.addEventListener("pointermove", onMove);
     stage.addEventListener("pointerdown", onMove);
@@ -245,6 +247,7 @@ export function HalftonePortrait() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       redrawRef.current = () => {};
+      window.removeEventListener(INTRO_DONE, schedule);
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerdown", onMove);
       stage.removeEventListener("pointerleave", onLeave);
@@ -253,7 +256,7 @@ export function HalftonePortrait() {
   }, []);
 
   return (
-    <div ref={rootRef} className="relative aspect-[500/425] w-full select-none">
+    <div ref={rootRef} data-portrait className="relative aspect-[500/425] w-full select-none">
       <div
         aria-hidden
         className="absolute inset-0 bg-(--silhouette) transition-opacity duration-1000"
