@@ -1,95 +1,61 @@
 import {
-  SiTypescript,
+  SiBetterauth,
+  SiCss,
+  SiDocker,
+  SiExpress,
+  SiFramer,
+  SiGit,
+  SiGooglegemini,
+  SiHtml5,
   SiJavascript,
-  SiReact,
+  SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
-  SiExpress,
-  SiPrisma,
   SiPostgresql,
-  SiMongodb,
-  SiTailwindcss,
-  SiDocker,
-  SiGit,
-  SiHtml5,
-  SiCss,
+  SiPrisma,
+  SiReact,
+  SiReacthookform,
+  SiReactquery,
   SiShadcnui,
+  SiStripe,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiZod,
 } from "react-icons/si";
-import { IconType } from "react-icons";
+import type { IconType } from "react-icons";
 
 export interface Skill {
   name: string;
   icon: IconType;
-  color: string;
-  category: "frontend" | "backend" | "database" | "tools";
+  category: "Frontend" | "Backend" | "Database" | "Tools";
 }
 
-export const skills: Skill[] = [
-  { name: "HTML5", icon: SiHtml5, color: "#E34F26", category: "frontend" },
-  { name: "CSS3", icon: SiCss, color: "#1572B6", category: "frontend" },
-  {
-    name: "JavaScript",
-    icon: SiJavascript,
-    color: "#F7DF1E",
-    category: "frontend",
-  },
-  {
-    name: "TypeScript",
-    icon: SiTypescript,
-    color: "#3178C6",
-    category: "frontend",
-  },
-  { name: "React", icon: SiReact, color: "#61DAFB", category: "frontend" },
-  {
-    name: "Next.js",
-    icon: SiNextdotjs,
-    color: "#ffffff",
-    category: "frontend",
-  },
-  {
-    name: "Tailwind CSS",
-    icon: SiTailwindcss,
-    color: "#06B6D4",
-    category: "frontend",
-  },
-  {
-    name: "Shadcn/ui",
-    icon: SiShadcnui,
-    color: "#ffffff",
-    category: "frontend",
-  },
-  {
-    name: "Node.js",
-    icon: SiNodedotjs,
-    color: "#339933",
-    category: "backend",
-  },
-  {
-    name: "Express.js",
-    icon: SiExpress,
-    color: "#ffffff",
-    category: "backend",
-  },
-  { name: "Prisma", icon: SiPrisma, color: "#2D3748", category: "backend" },
-  {
-    name: "PostgreSQL",
-    icon: SiPostgresql,
-    color: "#4169E1",
-    category: "database",
-  },
-  {
-    name: "MongoDB",
-    icon: SiMongodb,
-    color: "#47A248",
-    category: "database",
-  },
-  { name: "Docker", icon: SiDocker, color: "#2496ED", category: "tools" },
-  { name: "Git", icon: SiGit, color: "#F05032", category: "tools" },
-];
+/** The physical key each skill lives on. Names match `techStack` in projects.ts. */
+export const skillKeys: Record<string, Skill> = {
+  Q: { name: "PostgreSQL", icon: SiPostgresql, category: "Database" },
+  W: { name: "Tailwind CSS", icon: SiTailwindcss, category: "Frontend" },
+  E: { name: "Express.js", icon: SiExpress, category: "Backend" },
+  R: { name: "React", icon: SiReact, category: "Frontend" },
+  T: { name: "TypeScript", icon: SiTypescript, category: "Frontend" },
+  Y: { name: "TanStack Query", icon: SiReactquery, category: "Frontend" },
+  I: { name: "Stripe", icon: SiStripe, category: "Backend" },
+  O: { name: "Node.js", icon: SiNodedotjs, category: "Backend" },
+  P: { name: "Prisma", icon: SiPrisma, category: "Database" },
+  A: { name: "Gemini API", icon: SiGooglegemini, category: "Backend" },
+  S: { name: "shadcn/ui", icon: SiShadcnui, category: "Frontend" },
+  D: { name: "Docker", icon: SiDocker, category: "Tools" },
+  F: { name: "Framer Motion", icon: SiFramer, category: "Frontend" },
+  G: { name: "Git", icon: SiGit, category: "Tools" },
+  H: { name: "HTML5", icon: SiHtml5, category: "Frontend" },
+  J: { name: "JavaScript", icon: SiJavascript, category: "Frontend" },
+  K: { name: "React Hook Form", icon: SiReacthookform, category: "Frontend" },
+  Z: { name: "Zod", icon: SiZod, category: "Backend" },
+  C: { name: "CSS3", icon: SiCss, category: "Frontend" },
+  V: { name: "Vercel", icon: SiVercel, category: "Tools" },
+  B: { name: "Better Auth", icon: SiBetterauth, category: "Backend" },
+  N: { name: "Next.js", icon: SiNextdotjs, category: "Frontend" },
+  M: { name: "MongoDB", icon: SiMongodb, category: "Database" },
+};
 
-export const skillCategories = [
-  { key: "frontend", label: "Frontend" },
-  { key: "backend", label: "Backend" },
-  { key: "database", label: "Database" },
-  { key: "tools", label: "DevOps & Tools" },
-] as const;
+export const keyboardRows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];

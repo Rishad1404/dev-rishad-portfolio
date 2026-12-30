@@ -1,22 +1,22 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-});
+const title = "Md. Rishad Islam | Full Stack Developer";
+const description =
+  "Full stack developer in Dinajpur, Bangladesh, building complete web products with Next.js, TypeScript, Express and PostgreSQL.";
 
 export const metadata: Metadata = {
-  title: "Md. Rishad Islam | Full Stack Developer",
-  description:
-    "Crafting Modern Web Experiences with Code & Creativity. Full Stack Developer specializing in React, Next.js, Node.js, and more.",
+  metadataBase: new URL("https://rishad-islam.vercel.app"),
+  title,
+  description,
   keywords: [
     "Full Stack Developer",
     "Web Developer",
@@ -28,27 +28,28 @@ export const metadata: Metadata = {
     "Rishad Islam",
   ],
   authors: [{ name: "Md. Rishad Islam" }],
-  openGraph: {
-    title: "Md. Rishad Islam | Full Stack Developer",
-    description: "Crafting Modern Web Experiences with Code & Creativity",
-    type: "website",
-  },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#07150f" },
+  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
+    <html lang="en" suppressHydrationWarning className={archivo.variable}>
+      <body className="font-sans">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
       </body>

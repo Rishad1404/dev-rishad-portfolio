@@ -58,7 +58,7 @@ export const socials: Social[] = [
     color: "#E4405F",
   },
   {
-    name: "Github",
+    name: "GitHub",
     url: "https://github.com/Rishad1404",
     icon: FaGithub,
     color: "#181717",

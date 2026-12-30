@@ -1,76 +1,129 @@
 export interface Project {
-  id: number;
+  id: string;
   title: string;
-  description: string;
-  longDescription: string;
+  kind: string;
+  summary: string;
+  highlights: string[];
   techStack: string[];
-  liveUrl?: string;
-  githubUrl?: string;
+  liveUrl: string;
+  githubUrl: string;
+  serverUrl: string;
   image: string;
-  featured: boolean;
+  secondImage?: string;
+  /** Card colour, taken from the product's own branding. */
+  tone: string;
 }
 
 export const projects: Project[] = [
   {
-    id: 1,
-    title: "ScholarTrack - Enterprise SaaS",
-    description:
-      "A comprehensive SaaS platform streamlining scholarship management with secure authentication and automated Stripe billing.",
-    longDescription:
-      "Engineered a decoupled, enterprise-grade architecture using Next.js 15 and Express.js. Features include secure cross-domain authentication, automated subscription tier management via Stripe webhooks, and a real-time university admin dashboard powered by TanStack Query and Prisma.",
+    id: "nutrisync",
+    title: "NutriSync",
+    kind: "AI nutrition platform",
+    summary:
+      "Describe a meal in plain English and get its calories and macros back. Google Gemini reads the sentence; the dashboards track the trend.",
+    highlights: [
+      "Natural-language meal analysis with the Gemini API",
+      "Calorie, macro and weekly progress charts in Recharts",
+      "Recipe collection filtered by cuisine, difficulty and nutrition",
+      "Admin command center for users, roles and recipe moderation",
+    ],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Gemini API",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Better Auth",
+      "TanStack Query",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "React Hook Form",
+      "Zod",
+      "Vercel",
+    ],
+    liveUrl: "https://nutri-sync-two.vercel.app",
+    githubUrl: "https://github.com/Rishad1404/nutri-sync-frontend",
+    serverUrl: "https://github.com/Rishad1404/nutri-sync-backend",
+    image: "/projects/nutrisync.webp",
+    secondImage: "/projects/nutrisync-recipes.webp",
+    tone: "#0c5530",
+  },
+  {
+    id: "scholar-track",
+    title: "Scholar Track",
+    kind: "Scholarship management SaaS",
+    summary:
+      "Universities publish scholarships, review applications and manage their subscription in one place. Students find and track them in another.",
+    highlights: [
+      "Subscription tiers kept in sync by Stripe webhooks",
+      "Secure cross-domain authentication",
+      "Admin dashboard with optimistic updates",
+    ],
     techStack: [
       "Next.js",
       "TypeScript",
       "Express.js",
       "PostgreSQL",
       "Prisma",
-      "Stripe API",
+      "Stripe",
       "TanStack Query",
       "Tailwind CSS",
-      "Shadcn UI",
-      "JWT",
-      "Zod",
+      "shadcn/ui",
+      "Better Auth",
       "React Hook Form",
-      "Better AUTH",
-
+      "Zod",
+      "Vercel",
     ],
     liveUrl: "https://frontend-scholar-track.vercel.app",
     githubUrl: "https://github.com/Rishad1404/frontend-scholar-track",
-    image: "https://i.ibb.co.com/1JZxfTYP/Screenshot-2026-04-13-215221.png",
-    featured: true,
+    serverUrl: "https://github.com/Rishad1404/backend-scholar-track",
+    image: "/projects/scholar-track.webp",
+    tone: "#14496b",
   },
   {
-    id: 2,
-    title: "Medicine Corner - E-Commerce",
-    description:
-      "A high-performance full-stack e-commerce platform with an AI-powered chatbot for smart medicine suggestions.",
-    longDescription:
-      "Developed a secure and responsive marketplace connecting patients with essential medicines. Enhanced the platform with an AI-powered chatbot using RAG (Retrieval-Augmented Generation) to intelligently suggest medicines based on user queries. Built a comprehensive admin command center for real-time inventory and order tracking, alongside a customer-facing dashboard featuring verified reviews and instant client-side filtering without page reloads.",
+    id: "medicine-corner",
+    title: "Medicine Corner",
+    kind: "Online pharmacy",
+    summary:
+      "A pharmacy storefront with an assistant that suggests medicines from a plain-language question, using retrieval-augmented generation.",
+    highlights: [
+      "RAG chatbot for medicine suggestions",
+      "Live inventory and order tracking for admins",
+      "Instant client-side filtering and verified reviews",
+    ],
     techStack: [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "Shadcn UI",
+      "shadcn/ui",
+      "Express.js",
       "PostgreSQL",
       "Prisma",
-      "AI (RAG)",
+      "Vercel",
     ],
     liveUrl: "https://medicine-corner-client.vercel.app",
     githubUrl: "https://github.com/Rishad1404/medicine-corner-client",
-    image: "https://i.ibb.co.com/ym3THHDB/2.png",
-    featured: true,
+    serverUrl: "https://github.com/Rishad1404/medicine-corner-server",
+    image: "/projects/medicine-corner.webp",
+    tone: "#a81354",
   },
   {
-    id: 3,
-    title: "StudyMate - Peer EdTech Platform",
-    description:
-      "An interactive educational platform facilitating collaborative group study, assignment tracking, and peer-to-peer grading.",
-    longDescription:
-      "Designed a collaborative environment to improve student engagement through accountability. Users can create, submit, and peer-grade assignments in real-time. Built utilizing a robust MERN stack architecture to handle dynamic user relationships and continuous data updates seamlessly.",
-    techStack: ["React", "Node.js", "Express.js", "MongoDB", "JavaScript"],
+    id: "study-mate",
+    title: "Study Mate",
+    kind: "Group study platform",
+    summary:
+      "Friends set each other assignments, submit their work and grade one another, so nobody has to study alone.",
+    highlights: [
+      "Create, submit and peer-grade assignments",
+      "MERN stack with accountability tracking",
+    ],
+    techStack: ["React", "JavaScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
     liveUrl: "https://stydy-mate.netlify.app",
     githubUrl: "https://github.com/Rishad1404/assignment-11-client",
-    image: "https://i.ibb.co.com/Q3nrSRGH/Screenshot-2026-04-15-122101.png",
-    featured: true,
+    serverUrl: "https://github.com/Rishad1404/assignment-11-server",
+    image: "/projects/study-mate.webp",
+    tone: "#4d4a17",
   },
 ];

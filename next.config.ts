@@ -1,16 +1,5 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  images:{
-    remotePatterns:[
-
-      {
-        protocol: 'https',
-        hostname: 'i.ibb.co',
-      },
-      { protocol: 'https', hostname: 'i.ibb.co.com' }
-    ]
-  }
-};
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
