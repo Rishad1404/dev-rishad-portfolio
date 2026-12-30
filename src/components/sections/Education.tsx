@@ -58,6 +58,22 @@ export function Education() {
           ))}
         </ol>
       </div>
+
+      <Reveal className="mt-20 grid gap-6 rounded-[2rem] bg-card p-7 sm:p-10 lg:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-12 lg:p-14">
+        <div>
+          <h3 className="text-2xl font-bold tracking-tight">B.Sc. thesis</h3>
+          <p className="mt-2 text-muted-foreground">Submitted to ECCE 2027</p>
+        </div>
+        <div>
+          <p className="text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-pretty">
+            Teaching machines to find narrowed heart arteries in X&#8209;ray angiograms.
+          </p>
+          <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-muted-foreground">
+            Automated Coronary Artery Stenosis Localization in Coronary Angiographic Images: A Comparative
+            Evaluation of YOLOv11, Faster R-CNN and RF-DETR with CLAHE Preprocessing
+          </p>
+        </div>
+      </Reveal>
     </section>
   );
 }

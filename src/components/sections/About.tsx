@@ -58,6 +58,7 @@ export function About() {
     },
     { label: "Studying", value: "B.Sc. in CSE at BAUST" },
     { label: "Building for", value: "2+ years" },
+    { label: "Speaks", value: "Bangla, English" },
   ];
 
   return (
@@ -74,7 +75,7 @@ export function About() {
         ))}
       </p>
       <Reveal className="mt-16 lg:mt-24">
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-6 border-t pt-8 sm:grid-cols-2 lg:grid-cols-5">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-muted-foreground">{fact.label}</dt>

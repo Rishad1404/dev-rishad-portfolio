@@ -78,6 +78,7 @@ function CommandList({ close }: { close: () => void }) {
         run: () => void navigator.clipboard.writeText(contactInfo.email).catch(() => {}),
       },
       { label: "Open resume", hint: "PDF", icon: Download, run: () => openTab("/resume.pdf") },
+      { label: "Open CV", hint: "PDF", icon: Download, run: () => openTab("/cv.pdf") },
       ...projects.map((project) => ({
         label: project.title,
         hint: "Live site",

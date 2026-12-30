@@ -65,6 +65,7 @@ export function Skills() {
 
   const skill = skillKeys[active];
   const usedIn = projects.filter((p) => p.techStack.includes(skill.name)).map((p) => p.title);
+  if (skill.name === "YOLO") usedIn.push("my B.Sc. thesis");
 
   return (
     <section id="skills" className="shell overflow-x-clip py-24 lg:py-32">

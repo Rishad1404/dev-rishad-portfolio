@@ -51,6 +51,13 @@ export function Hero() {
                 Resume
               </a>
             </Magnetic>
+            <a
+              href="/cv.pdf"
+              download="Md_Rishad_Islam_CV.pdf"
+              className="inline-flex h-13 items-center font-semibold sm:px-3 underline decoration-primary decoration-2 underline-offset-8"
+            >
+              Full CV
+            </a>
           </div>
         </div>
       </div>

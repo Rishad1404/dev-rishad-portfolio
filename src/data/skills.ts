@@ -5,6 +5,7 @@ import {
   SiExpress,
   SiFramer,
   SiGit,
+  SiGooglecolab,
   SiGooglegemini,
   SiHtml5,
   SiJavascript,
@@ -13,6 +14,7 @@ import {
   SiNodedotjs,
   SiPostgresql,
   SiPrisma,
+  SiPython,
   SiReact,
   SiReacthookform,
   SiReactquery,
@@ -20,6 +22,7 @@ import {
   SiStripe,
   SiTailwindcss,
   SiTypescript,
+  SiUltralytics,
   SiVercel,
   SiZod,
 } from "react-icons/si";
@@ -28,7 +31,7 @@ import type { IconType } from "react-icons";
 export interface Skill {
   name: string;
   icon: IconType;
-  category: "Frontend" | "Backend" | "Database" | "Tools";
+  category: "Frontend" | "Backend" | "Database" | "Machine learning" | "Tools";
 }
 
 /** The physical key each skill lives on. Names match `techStack` in projects.ts. */
@@ -39,6 +42,7 @@ export const skillKeys: Record<string, Skill> = {
   R: { name: "React", icon: SiReact, category: "Frontend" },
   T: { name: "TypeScript", icon: SiTypescript, category: "Frontend" },
   Y: { name: "TanStack Query", icon: SiReactquery, category: "Frontend" },
+  U: { name: "YOLO", icon: SiUltralytics, category: "Machine learning" },
   I: { name: "Stripe", icon: SiStripe, category: "Backend" },
   O: { name: "Node.js", icon: SiNodedotjs, category: "Backend" },
   P: { name: "Prisma", icon: SiPrisma, category: "Database" },
@@ -50,7 +54,9 @@ export const skillKeys: Record<string, Skill> = {
   H: { name: "HTML5", icon: SiHtml5, category: "Frontend" },
   J: { name: "JavaScript", icon: SiJavascript, category: "Frontend" },
   K: { name: "React Hook Form", icon: SiReacthookform, category: "Frontend" },
+  L: { name: "Google Colab", icon: SiGooglecolab, category: "Machine learning" },
   Z: { name: "Zod", icon: SiZod, category: "Backend" },
+  X: { name: "Python", icon: SiPython, category: "Machine learning" },
   C: { name: "CSS3", icon: SiCss, category: "Frontend" },
   V: { name: "Vercel", icon: SiVercel, category: "Tools" },
   B: { name: "Better Auth", icon: SiBetterauth, category: "Backend" },
