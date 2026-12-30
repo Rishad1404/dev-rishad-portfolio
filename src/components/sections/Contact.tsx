@@ -19,7 +19,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { GridBackground } from "@/components/ui/GridBackground"; // Your custom grid component
 import {
   socials,
-  freelanceProfiles,
   contactInfo,
 } from "@/data/socials";
 
@@ -158,8 +157,8 @@ function ContactInfoCard({
   return content;
 }
 
-/* ===== Freelance Card ===== */
-function FreelanceCard({
+/* ===== Freelance Card - COMMENTED OUT ===== */
+/* function FreelanceCard({
   profile,
   index,
 }: {
@@ -232,7 +231,7 @@ function FreelanceCard({
       </p>
     </motion.a>
   );
-}
+} */
 
 /* ===== Contact Form ===== */
 function ContactForm() {
@@ -513,8 +512,8 @@ function LeftPanel() {
         />
       </div>
 
-      {/* Freelance Profiles */}
-      <div className="space-y-4">
+      {/* Freelance Profiles - COMMENTED OUT */}
+      {/* <div className="space-y-4">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground/60">
           Hire Me On
         </h3>
@@ -527,7 +526,7 @@ function LeftPanel() {
             />
           ))}
         </div>
-      </div>
+      </div> */}
     </motion.div>
   );
 }
@@ -603,8 +602,12 @@ export function Contact() {
           {/* Right Column */}
           <div className="flex flex-col gap-8">
             <ContactForm />
-            <SocialsPanel />
           </div>
+        </div>
+
+        {/* Find Me On - Full Width Below */}
+        <div className="mt-16">
+          <SocialsPanel />
         </div>
       </div>
     </section>

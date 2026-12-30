@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart, Mail, MapPin, ArrowUpRight, Terminal } from "lucide-react";
-import { socials, freelanceProfiles, contactInfo } from "@/data/socials";
+import { Heart, Mail, MapPin, Terminal } from "lucide-react";
+import { socials, contactInfo } from "@/data/socials";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -51,7 +51,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col items-start lg:col-span-4"
+            className="flex flex-col items-start lg:col-span-5"
           >
             {/* Elegant Avatar & Name Integration */}
             <div className="mb-6 flex items-center gap-4">
@@ -137,8 +137,8 @@ export function Footer() {
             </ul>
           </motion.div>
 
-          {/* ===== Freelance Column ===== */}
-          <motion.div
+          {/* ===== Freelance Column - COMMENTED OUT ===== */}
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -169,7 +169,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </motion.div> */}
 
           {/* ===== Socials Column ===== */}
           <motion.div
@@ -177,7 +177,7 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="lg:col-span-3"
+            className="lg:col-span-4"
           >
             <h3 className="mb-6 font-mono text-sm font-semibold tracking-wider text-foreground flex items-center gap-2">
               <span className="text-primary">/</span> Socials
