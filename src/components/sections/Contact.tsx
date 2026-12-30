@@ -6,7 +6,19 @@ import { ArrowUpRight, Check, Copy, LoaderCircle, Send } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { contactInfo, socials } from "@/data/socials";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success" | "mail" | "error";
+
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+/** Used when EmailJS is not configured: hands the message to the visitor's email app. */
+function openInMailApp(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const subject = encodeURIComponent(`Portfolio message from ${data.get("from_name")}`);
+  const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("from_name")}\n${data.get("from_email")}`);
+  window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
+}
 
 const field =
   "mt-2 w-full rounded-2xl border border-foreground/25 bg-background px-5 text-lg outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30";
@@ -17,14 +29,14 @@ function ContactForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      openInMailApp(form);
+      setStatus("mail");
+      return;
+    }
     setStatus("loading");
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        form,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      );
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, PUBLIC_KEY);
       form.reset();
       setStatus("success");
     } catch {
@@ -71,9 +83,11 @@ function ContactForm() {
       </button>
       <p role="status" className="min-h-6 font-medium">
         {status === "success" && "Message sent. I'll reply to the address you gave."}
-        {status === "error" && (
+        {(status === "error" || status === "mail") && (
           <>
-            The message didn&apos;t send. Please email me at{" "}
+            {status === "mail"
+              ? "Your email app should open with the message ready to send. If it doesn't, write to"
+              : "The message didn't send. Please email me at"}{" "}
             <a className="underline" href={`mailto:${contactInfo.email}`}>
               {contactInfo.email}
             </a>
