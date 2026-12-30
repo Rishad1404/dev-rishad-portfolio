@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
-import { introScript } from "@/components/hero/intro-state";
+import { introScript, themeScript } from "@/components/hero/intro-state";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
 const archivo = Archivo({
@@ -46,8 +46,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={archivo.variable}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript + introScript }} />
+      </head>
       <body className="font-sans">
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
